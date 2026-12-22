@@ -273,6 +273,36 @@ describe("Extension activation with configuration", () => {
 		});
 	});
 
+	describe("when the server requests the configuration", () => {
+		it("answers with the current server settings", async () => {
+			configValues = {
+				enabled: true,
+				releasePathOverride: "/server/path",
+				compileOnType: true,
+			};
+
+			const { activate } = await import("../extension");
+			await activate({
+				globalStorageUri: { fsPath: "/test/storage" },
+				subscriptions: [],
+			} as any);
+
+			configValues.compileOnType = false;
+			const response = languageClientOptions.middleware.workspace.configuration({ items: [{}] });
+
+			assert.deepStrictEqual(response, [
+				{
+					logLevel: "info",
+					projectDir: undefined,
+					elixirExecutablePath: null,
+					erlangExecutablePath: null,
+					compileOnType: false,
+					autoFetchDependencies: true,
+				},
+			]);
+		});
+	});
+
 	describe("when runtime executable paths change", () => {
 		it("sends configured paths and explicit nulls when they are cleared", async () => {
 			configValues = {

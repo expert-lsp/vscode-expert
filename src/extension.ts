@@ -79,6 +79,7 @@ async function start(serverOptions: ServerOptions): Promise<LanguageClient> {
 		},
 		middleware: {
 			workspace: {
+				configuration: (params) => params.items.map(() => Configuration.getServerSettings()),
 				didChangeConfiguration: async (_sections, _next) => {
 					await lspClient.sendNotification("workspace/didChangeConfiguration", {
 						settings: Configuration.getServerSettings(),

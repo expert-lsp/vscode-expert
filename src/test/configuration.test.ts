@@ -138,6 +138,17 @@ describe("Configuration", () => {
 		});
 	});
 
+	describe("getEnableCompilation", () => {
+		it("returns true by default when not configured", () => {
+			assert.strictEqual(Configuration.getEnableCompilation(), true);
+		});
+
+		it("returns false when explicitly disabled", () => {
+			mockConfigValues.values = { enableCompilation: false };
+			assert.strictEqual(Configuration.getEnableCompilation(), false);
+		});
+	});
+
 	describe("getCompileOnType", () => {
 		it("returns true by default when not configured", () => {
 			assert.strictEqual(Configuration.getCompileOnType(), true);
@@ -169,6 +180,7 @@ describe("Configuration", () => {
 				elixirSourcePath: undefined,
 				elixirExecutablePath: null,
 				erlangExecutablePath: null,
+				enableCompilation: true,
 				compileOnType: true,
 				autoFetchDependencies: true,
 				workspaceSymbols: { minQueryLength: 2 },
@@ -193,6 +205,7 @@ describe("Configuration", () => {
 				elixirSourcePath: "./elixir",
 				elixirExecutablePath: "/opt/elixir/bin/elixir",
 				erlangExecutablePath: "/opt/erlang/bin/erl",
+				enableCompilation: false,
 				compileOnType: false,
 				autoFetchDependencies: false,
 				"workspaceSymbols.minQueryLength": 5,
@@ -204,6 +217,7 @@ describe("Configuration", () => {
 				elixirSourcePath: "./elixir",
 				elixirExecutablePath: "/opt/elixir/bin/elixir",
 				erlangExecutablePath: "/opt/erlang/bin/erl",
+				enableCompilation: false,
 				compileOnType: false,
 				autoFetchDependencies: false,
 				workspaceSymbols: { minQueryLength: 5 },

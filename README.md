@@ -54,6 +54,10 @@ Path to the Elixir executable Expert should use for building and running project
 
 Path to the Erlang `erl` executable Expert should use when resolving project runtimes. Expert uses the path as provided without validating it. Remove the setting to clear the override.
 
+### expert.server.enableCompilation
+
+Compiles the project to provide diagnostics and code intelligence. When disabled, Expert relies on source files and existing build output, so results depend on when you last compiled the project. Expert still evaluates `mix.exs` to read the project's configuration. Defaults to `true`.
+
 ### expert.server.compileOnType
 
 Compiles open Elixir documents after each change to provide file-level diagnostics. Disable this to avoid transient compiler diagnostics while typing. Defaults to `true`.

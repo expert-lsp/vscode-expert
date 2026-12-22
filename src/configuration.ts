@@ -46,6 +46,10 @@ export function getErlangExecutablePath(): string | null {
 	return getBaseConfig().get<string | null>("erlangExecutablePath", null) || null;
 }
 
+export function getEnableCompilation(): boolean {
+	return getBaseConfig().get<boolean>("enableCompilation", true);
+}
+
 export function getCompileOnType(): boolean {
 	return getBaseConfig().get<boolean>("compileOnType", true);
 }
@@ -64,6 +68,7 @@ export function getServerSettings() {
 		elixirSourcePath: getElixirSourcePath(),
 		elixirExecutablePath: getElixirExecutablePath(),
 		erlangExecutablePath: getErlangExecutablePath(),
+		enableCompilation: getEnableCompilation(),
 		compileOnType: getCompileOnType(),
 		autoFetchDependencies: getAutoFetchDependencies(),
 		workspaceSymbols: {

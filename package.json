@@ -180,6 +180,12 @@
           "type": "string",
           "markdownDescription": "Path to the Erlang `erl` executable Expert should use for project runtimes."
         },
+        "expert.server.enableCompilation": {
+          "scope": "window",
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Compile the project to provide diagnostics and code intelligence. When disabled, Expert relies on source files and existing build output, so results depend on when you last compiled the project. Expert still evaluates `mix.exs` to read the project's configuration."
+        },
         "expert.server.compileOnType": {
           "scope": "window",
           "type": "boolean",
