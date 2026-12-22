@@ -102,8 +102,15 @@ describe("Configuration", () => {
 	});
 
 	describe("getElixirSourcePath", () => {
-		it("returns undefined by default when not configured", () => {
-			assert.strictEqual(Configuration.getElixirSourcePath(), undefined);
+		it("returns null by default when not configured", () => {
+			assert.strictEqual(Configuration.getElixirSourcePath(), null);
+		});
+
+		it("sends null when VS Code supplies an empty string default", () => {
+			mockConfigValues.values = { elixirSourcePath: "" };
+
+			assert.strictEqual(Configuration.getElixirSourcePath(), null);
+			assert.strictEqual(Configuration.getServerSettings().elixirSourcePath, null);
 		});
 
 		it("returns the configured Elixir source path", () => {
@@ -177,7 +184,7 @@ describe("Configuration", () => {
 				logLevel: "info",
 				fileLogLevel: null,
 				projectDir: undefined,
-				elixirSourcePath: undefined,
+				elixirSourcePath: null,
 				elixirExecutablePath: null,
 				erlangExecutablePath: null,
 				enableCompilation: true,

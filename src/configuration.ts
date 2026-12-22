@@ -34,8 +34,8 @@ export function getProjectDir(): string | undefined {
 	return getBaseConfig().get<string>("projectDir");
 }
 
-export function getElixirSourcePath(): string | undefined {
-	return getBaseConfig().get<string>("elixirSourcePath");
+export function getElixirSourcePath(): string | null {
+	return getBaseConfig().get<string | null>("elixirSourcePath", null) || null;
 }
 
 export function getElixirExecutablePath(): string | null {
