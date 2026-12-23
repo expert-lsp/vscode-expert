@@ -34,8 +34,8 @@ export function getProjectDir(): string | undefined {
 	return getBaseConfig().get<string>("projectDir");
 }
 
-export function getElixirSourcePath(): string | undefined {
-	return getBaseConfig().get<string>("elixirSourcePath");
+export function getElixirSourcePath(): string | null {
+	return getBaseConfig().get<string | null>("elixirSourcePath", null) || null;
 }
 
 export function getElixirExecutablePath(): string | null {
@@ -44,6 +44,10 @@ export function getElixirExecutablePath(): string | null {
 
 export function getErlangExecutablePath(): string | null {
 	return getBaseConfig().get<string | null>("erlangExecutablePath", null) || null;
+}
+
+export function getEnableCompilation(): boolean {
+	return getBaseConfig().get<boolean>("enableCompilation", true);
 }
 
 export function getCompileOnType(): boolean {
@@ -64,6 +68,7 @@ export function getServerSettings() {
 		elixirSourcePath: getElixirSourcePath(),
 		elixirExecutablePath: getElixirExecutablePath(),
 		erlangExecutablePath: getErlangExecutablePath(),
+		enableCompilation: getEnableCompilation(),
 		compileOnType: getCompileOnType(),
 		autoFetchDependencies: getAutoFetchDependencies(),
 		workspaceSymbols: {

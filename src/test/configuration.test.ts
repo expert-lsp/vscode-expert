@@ -102,8 +102,15 @@ describe("Configuration", () => {
 	});
 
 	describe("getElixirSourcePath", () => {
-		it("returns undefined by default when not configured", () => {
-			assert.strictEqual(Configuration.getElixirSourcePath(), undefined);
+		it("returns null by default when not configured", () => {
+			assert.strictEqual(Configuration.getElixirSourcePath(), null);
+		});
+
+		it("sends null when VS Code supplies an empty string default", () => {
+			mockConfigValues.values = { elixirSourcePath: "" };
+
+			assert.strictEqual(Configuration.getElixirSourcePath(), null);
+			assert.strictEqual(Configuration.getServerSettings().elixirSourcePath, null);
 		});
 
 		it("returns the configured Elixir source path", () => {
@@ -138,6 +145,17 @@ describe("Configuration", () => {
 		});
 	});
 
+	describe("getEnableCompilation", () => {
+		it("returns true by default when not configured", () => {
+			assert.strictEqual(Configuration.getEnableCompilation(), true);
+		});
+
+		it("returns false when explicitly disabled", () => {
+			mockConfigValues.values = { enableCompilation: false };
+			assert.strictEqual(Configuration.getEnableCompilation(), false);
+		});
+	});
+
 	describe("getCompileOnType", () => {
 		it("returns true by default when not configured", () => {
 			assert.strictEqual(Configuration.getCompileOnType(), true);
@@ -166,9 +184,10 @@ describe("Configuration", () => {
 				logLevel: "info",
 				fileLogLevel: null,
 				projectDir: undefined,
-				elixirSourcePath: undefined,
+				elixirSourcePath: null,
 				elixirExecutablePath: null,
 				erlangExecutablePath: null,
+				enableCompilation: true,
 				compileOnType: true,
 				autoFetchDependencies: true,
 				workspaceSymbols: { minQueryLength: 2 },
@@ -193,6 +212,7 @@ describe("Configuration", () => {
 				elixirSourcePath: "./elixir",
 				elixirExecutablePath: "/opt/elixir/bin/elixir",
 				erlangExecutablePath: "/opt/erlang/bin/erl",
+				enableCompilation: false,
 				compileOnType: false,
 				autoFetchDependencies: false,
 				"workspaceSymbols.minQueryLength": 5,
@@ -204,6 +224,7 @@ describe("Configuration", () => {
 				elixirSourcePath: "./elixir",
 				elixirExecutablePath: "/opt/elixir/bin/elixir",
 				erlangExecutablePath: "/opt/erlang/bin/erl",
+				enableCompilation: false,
 				compileOnType: false,
 				autoFetchDependencies: false,
 				workspaceSymbols: { minQueryLength: 5 },
