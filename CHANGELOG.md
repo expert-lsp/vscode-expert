@@ -1,5 +1,17 @@
 # Change Log
 
+## [0.8.0](https://github.com/expert-lsp/vscode-expert/compare/v0.7.0...v0.8.0) (2026-12-23)
+
+
+### Features
+
+* add `enableCompilation` configuration ([#65](https://github.com/expert-lsp/vscode-expert/issues/65)) ([36c9c6a](https://github.com/expert-lsp/vscode-expert/commit/36c9c6af6c089773b44ae616f4e975f95b7cfe11))
+
+
+### Bug Fixes
+
+* ignore empty values for the elixir source path ([36c9c6a](https://github.com/expert-lsp/vscode-expert/commit/36c9c6af6c089773b44ae616f4e975f95b7cfe11))
+
 ## [0.7.0](https://github.com/expert-lsp/vscode-expert/compare/v0.6.0...v0.7.0) (2026-10-10)
 
 
